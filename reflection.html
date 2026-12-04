@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reflection | Antonio Pullano</title>
+<meta name="description" content="Antonio Pullano, first-year engineering student at UBC Okanagan. Portfolio and featured project: a forced-air fruit pre-cooler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineer's portfolio for employers and course TAs
+   IDEA an engineering project binder: clean drawings, measured numbers, one red mark for what matters
+   PICTURE the final CAD model of the pre-cooler, large in the first screen
+   COLOUR white ground, near-black ink, concrete grey planes, apple red accent, cold blue for test data
+   TYPE Hanken Grotesk display + text
+   LAYOUT laptop: name and intro left, CAD picture right; phone: name, picture, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161716);--ink:light-dark(#141515,#ecece8);--soft:light-dark(#55595c,#a9ada9);--plane:light-dark(#efefec,#212321);--line:light-dark(#dcdcd8,#343633);--red:light-dark(#c8322b,#ef5a4f);--blue:light-dark(#1f6fb2,#5aa2e0);--dark:#141515;--onDark:#ecece8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.plane{background:var(--plane)}
+.darkband{background:var(--dark);color:var(--onDark)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) 12px max(5vw,16px,env(safe-area-inset-left,0px))}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;text-decoration:none;letter-spacing:-.01em}
+.links{display:flex;gap:clamp(12px,2.4vw,28px);font-size:15px;font-weight:500}
+.links a{text-decoration:none;color:var(--soft)}
+.links a:hover,.links a.on{color:var(--ink)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(44px,6.4vw,76px);font-weight:800}
+h2{font-size:clamp(32px,4vw,48px);font-weight:800;max-width:20ch}
+h3{font-size:clamp(22px,2.2vw,27px);font-weight:700;margin-bottom:12px}
+p{margin:0 0 14px;max-width:66ch}
+.lead{font-size:clamp(18px,1.7vw,21px);color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .lead{margin-top:20px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.hero figure{margin:0}
+.hero img{border-radius:6px;width:100%}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin-top:clamp(36px,5vw,64px)}
+.facts div{background:var(--bg);padding:20px 4px 20px 0}
+.facts b{display:block;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;line-height:1.1}
+.facts span{font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px}
+.two.wide{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.two.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.two.mid{align-items:center}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{border-top:1px solid var(--line);padding:14px 0}
+.tl b{display:block}
+.tl .when{font-size:15px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;background:var(--bg)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:28px;margin-top:36px}
+.kicker{font-weight:700;color:var(--red);margin-bottom:10px}
+.step{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:14px;font-weight:700;background:var(--red);color:#fff;border-radius:4px;padding:3px 10px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin-top:20px}
+.stats div{border-left:3px solid var(--red);padding:4px 0 4px 14px}
+.stats b{display:block;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.1}
+.stats span{font-size:15px;color:var(--soft)}
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin-top:24px}
+.targets div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:18px}
+.targets b{display:block;font-size:24px;letter-spacing:-.01em}
+.targets span{font-size:15px;color:var(--soft)}
+.shot{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+.wdm{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+.wdm td,.wdm th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.wdm th{font-size:14px;color:var(--soft);font-weight:600}
+.wdm .bar{height:10px;border-radius:5px;background:var(--line)}
+.wdm .bar i{display:block;height:100%;border-radius:5px;background:var(--soft)}
+.wdm tr.win .bar i{background:var(--red)}
+.wdm tr.win td{font-weight:700}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.mine{background:var(--plane);border-radius:10px;padding:clamp(20px,3vw,36px);margin-inline:calc(-1*clamp(0px,2vw,24px))}
+ul.clean{margin:0;padding-left:20px}
+ul.clean li{margin-bottom:8px}
+.video{position:relative;display:block;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#000;text-decoration:none}
+.video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.video .play{position:absolute;inset:0;display:grid;place-items:center}
+.video .play span{background:var(--red);color:#fff;font-weight:700;padding:14px 24px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.slot{aspect-ratio:16/9;border:2px dashed color-mix(in srgb,var(--onDark) 35%,transparent);border-radius:8px;display:grid;place-items:center;text-align:center;padding:20px;color:color-mix(in srgb,var(--onDark) 75%,transparent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px;margin-top:36px}
+.cards div{border:1px solid #343633;border-radius:8px;padding:22px}
+.cards h3{font-size:21px;color:#fff}
+.cards p{color:#c5c8c4;font-size:16px}
+.darkband .lead{color:#b9bcb8}
+.darkband .kicker{color:#ef5a4f}
+.contact{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:24px;font-size:19px}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer p{max-width:none}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.hero,.two,.two.wide,.two.flip{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1}}
+@media(max-width:560px){.links{gap:14px;font-size:14px}.duo{grid-template-columns:minmax(0,1fr)}.brand{font-size:15px}}
+</style>
+<style>
+.next{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:clamp(28px,4vw,44px);border-radius:22px;background:var(--red);color:#fff;text-decoration:none;margin-top:8px;transition:transform .2s ease}
+.next:hover{transform:translateY(-3px)}
+.next small{display:block;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.next b{display:block;font-size:clamp(26px,4vw,40px);line-height:1.1;margin-top:6px}
+.next .arrow{font-size:clamp(32px,5vw,52px);line-height:1}
+.nextwrap{padding-block:clamp(40px,6vw,72px)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">Antonio Pullano</a><div class="links"><a href="index.html">About Me</a><a href="project.html">Project</a><a href="reflection.html" class="on" aria-current="page">Reflection</a></div></div></nav>
+
+<section class="band darkband" id="reflection" style="min-height:70vh"><div class="wrap">
+  <div class="kicker rv">Reflection</div>
+  <h2 class="rv">What this project taught me</h2>
+  <div class="two flip mid">
+    <div class="slot rv" id="reflectVideo">My reflection video will play here.</div>
+    <p class="lead rv">Looking back on the pre-cooler project: what I learned, why it matters, what I'll do next, and the biggest gap in my knowledge.</p>
+  </div>
+  <div class="cards">
+    <div class="rv"><h3>What?</h3><p>Testing early, even with cheap prototypes, changed our design more than planning did. A CAD fit check reshaped the layout, and a simple fridge test proved forced air cools about 3 times faster.</p></div>
+    <div class="rv"><h3>So what?</h3><p>Farmers would spend real money on this, so every claim needs a test behind it. Engineers have to know which numbers are measured and which are assumed, and say so.</p></div>
+    <div class="rv"><h3>Now what?</h3><p>Do the key calculations before the CAD, and start each project by asking what the riskiest assumption is and the cheapest way to test it.</p></div>
+    <div class="rv"><h3>Information gap</h3><p>Heat transfer: predicting cooling time and scaling it from 2 kg to 2,800 kg. Baines &amp; Fraser's forced-air cooling guide and my TA helped. Next: a thermodynamics course, the ASHRAE Refrigeration Handbook, and talking with Okanagan growers.</p></div>
+  </div>
+</div></section>
+
+<section class="band nextwrap"><div class="wrap"><a class="next rv" href="index.html"><span><small>Back to start</small><b>About me and contact</b></span><span class="arrow">→</span></a></div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap"><p>© 2026 Antonio Pullano. Project figures from APSC 169 Team 2 reports. Cooling data reference: Baines &amp; Fraser (2023), Ontario Ministry of Agriculture, Food and Agribusiness.</p></div></footer>
+
+<script>
+{
+  const root=document.documentElement;
+  const els=[...document.querySelectorAll('.rv')];
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    root.classList.add('js');
+    const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(el=>io.observe(el));
+    setTimeout(()=>els.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')}),60);
+  }
+}
+</script>
+</body>
+</html>
