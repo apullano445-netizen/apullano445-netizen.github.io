@@ -61,6 +61,10 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;background:var(--bg)}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:28px;margin-top:36px}
+.award{display:flex;gap:16px;align-items:flex-start;border:1.5px solid var(--red);border-radius:16px;padding:18px 22px;margin-top:24px;background:color-mix(in srgb,var(--red) 7%,var(--bg))}
+.award .medal{font-size:30px;line-height:1}
+.award b{display:block;font-size:18px;line-height:1.3}
+.award span{color:var(--soft);font-size:15px}
 .kicker{font-weight:700;color:var(--red);margin-bottom:10px}
 .step{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
 .step:first-of-type{border-top:0}
@@ -120,6 +124,7 @@ footer p{max-width:none}
 <section class="band" id="project" style="padding-top:clamp(40px,6vw,72px)"><div class="wrap">
   <div class="kicker rv">Featured project · APSC 169, UBC Okanagan, Fall 2026</div>
   <h2 class="rv">Keeping Okanagan fruit fresh through a heat wave</h2>
+  <div class="award rv"><span class="medal" aria-hidden="true">🏆</span><div><b>Winner: Best Design Project and the Proof of Concept competition</b><span>Our team placed first out of about 70 groups in UBC Okanagan first-year engineering, Fall 2026.</span></div></div>
   <div class="two mid">
     <p class="lead rv">Our team of five designed a low-cost forced-air pre-cooler that small fruit farms can set up in a used shipping container. I led the second prototype, a physical cooling test, and wrote the sustainability assessment.</p>
     <div class="stats rv">
